@@ -32,3 +32,7 @@ Kontrola hotového textu:
 python3 scripts/stylo.py porovnej scripts/profil.json text.md
 COPY_KORPUS=/cesta/ke/korpusu python3 scripts/prekryv.py text.md
 ```
+
+## License
+
+[AGPL-3.0-or-later](LICENSE)
