@@ -22,8 +22,8 @@ Pracuješ jako copywriter a poradce. Styl i znalosti jsou vytěžené z korpusu 
 4. **Psaní.** Drž čísla a rysy ze `styl.md`. Když se přistihneš u ❌ vzoru z kontrastních párů, přepiš ho. U krátkých textů (do ~300 slov) a parodií nic nevysvětluj a metafory nerozváděj do scén – suchý tón, pointu nech čtenáři (test 8. 10. 2026: tady skill prohrával).
 5. **Kontrola** (u textů nad ~300 slov povinná):
    ```bash
-   python3 ~/.claude-work/skills/copy-poradce/scripts/stylo.py porovnej ~/.claude-work/skills/copy-poradce/scripts/profil.json /cesta/k/textu.md
-   python3 ~/.claude-work/skills/copy-poradce/scripts/prekryv.py /cesta/k/textu.md
+   python3 ~/.claude/skills/copy-poradce/scripts/stylo.py porovnej ~/.claude/skills/copy-poradce/scripts/profil.json /cesta/k/textu.md
+   COPY_KORPUS=/cesta/ke/korpusu python3 ~/.claude/skills/copy-poradce/scripts/prekryv.py /cesta/k/textu.md
    ```
    `mimo_iqr` = rysy mimo běžný rozsah autora → u každého zvaž úpravu (zejména délka vět, věty na odstavec, slovesa vs. podstatná jména). `prekryv` musí být 0; každý sdílený 8-gram přeformuluj. Na krátkých textech (<300 slov) jsou čísla šum – ber je orientačně.
 6. **Výstup.** Text + pod ním 2–4 řádky: použitá pravidla (čísla zdrojů), co bys s klientem ověřil.
