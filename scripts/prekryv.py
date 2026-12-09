@@ -24,7 +24,10 @@ N = 8
 grams = lambda t: (lambda w: {tuple(w[i : i + N]) for i in range(len(w) - N + 1)})(
     re.findall(r"\w+", t.lower())
 )
-korpus = set().union(*(grams(f.read_text()) for f in ROOT.glob("[01]*.md")))
+soubory = sorted(ROOT.glob("[01]*.md"))
+if not soubory:  # bez korpusu by vyšlo "0 sdílených" a kontrola by falešně prošla
+    sys.exit(f"prekryv: v {ROOT} nejsou žádné soubory korpusu [01]*.md (zkontroluj COPY_KORPUS)")
+korpus = set().union(*(grams(f.read_text()) for f in soubory))
 celkem = 0
 for p in sys.argv[1:]:
     g = grams(pathlib.Path(p).read_text())
